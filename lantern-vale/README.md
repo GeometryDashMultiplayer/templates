@@ -1,4 +1,5 @@
 # Lantern Vale
+![lantern-vale](brand/banner.png)
 
 *build an island kingdom coin by coin; survive the Murk at night*
 
