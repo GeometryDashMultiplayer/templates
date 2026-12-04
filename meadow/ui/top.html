@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meadow Top</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #wrap { position: absolute; right: 8px; top: 6px; width: 420px; height: 236px; }
+  #clock { position: absolute; right: 0; top: 0; width: 300px; height: 118px; padding: 0; }
+  #date { position: absolute; left: 18px; top: 12px; font-size: 26px; letter-spacing: .5px; }
+  #time { position: absolute; left: 18px; top: 50px; font-size: 40px; color: #6a2c10; }
+  #wx { position: absolute; right: 16px; top: 14px; width: 48px; height: 48px; }
+  #dial { position: absolute; right: 14px; top: 58px; width: 52px; height: 44px; overflow: hidden; }
+  #dial .arc { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%;
+               background: conic-gradient(from 270deg, #ffd75e 0 90deg, #f29a38 90deg 135deg, #3d4a8a 135deg 180deg, transparent 180deg); opacity: .9; }
+  #dial .hand { position: absolute; left: 24px; top: 4px; width: 4px; height: 22px; background: #3a2412; transform-origin: 2px 22px; border-radius: 2px;
+                transition: none; }
+  #gold { position: absolute; right: 0; top: 128px; width: 300px; height: 56px; display: flex; align-items: center; justify-content: flex-end;
+          padding-right: 18px; box-sizing: border-box; font-size: 34px; }
+  #gold img { width: 40px; height: 40px; margin-right: 10px; }
+  #gold.bump { animation: bump .35s ease; }
+  #plus { position: absolute; right: 24px; top: 186px; font-size: 26px; color: #ffd75e; text-shadow: 0 2px 0 #3a2412; opacity: 0; }
+  #plus.show { animation: rise .25s ease forwards, fadeOut .6s 1.4s ease forwards; }
+  #energy { position: absolute; left: 50px; top: 0; width: 46px; height: 184px; padding: 0; }
+  #energy .fill { position: absolute; left: 8px; right: 8px; bottom: 8px; border-radius: 4px; transition: height .4s ease, background .4s;
+                  background: linear-gradient(#a8e66a, #3fa83a); }
+  #energy img { position: absolute; left: 3px; top: -40px; width: 40px; height: 40px; }
+  #energy.low { animation: shake .4s ease 2; }
+  #elabel { position: absolute; left: 34px; top: 190px; width: 80px; text-align: center; font-size: 20px; color: #fff3dc; text-shadow: 0 2px 0 #3a2412; }
+  #rain { position: absolute; left: 110px; top: 130px; font-size: 18px; color: #dff1ff; text-shadow: 0 2px 0 #1a2a3a; opacity: 0; transition: opacity .6s; }
+
+  #list { position: absolute; left: 10px; top: 10px; width: 620px; display: flex; flex-direction: column; gap: 8px; }
+  .toast { display: flex; align-items: center; gap: 12px; padding: 6px 16px 6px 8px; border-radius: 12px; width: fit-content; max-width: 560px;
+           background: rgba(40, 24, 12, .82); color: #fff3dc; font-size: 24px; border: 3px solid rgba(255, 220, 160, .45);
+           animation: slideIn .25s ease; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+  .toast img { width: 44px; height: 44px; }
+  .toast.gold { color: #ffd75e; }
+  .toast.bad { color: #ffb0a0; }
+  .toast.news { background: rgba(60, 40, 90, .86); color: #ffe9a8; font-size: 22px; padding: 10px 16px; }
+  .toast.out { animation: fadeOut .5s ease forwards; }
+</style>
+</head>
+<body data-page="top">
+<!-- the top strip of the screen: item toasts and news on the left, the clock / gold / energy on the right -->
+
+<div id="list"></div>
+
+<div id="wrap">
+  <div id="energy" class="wood"><img class="px" id="bolt"><div class="fill" id="efill" style="height:160px"></div></div>
+  <div id="elabel">120</div>
+  <div id="clock" class="frame">
+    <div id="date">Day 1</div>
+    <div id="time">6:00 am</div>
+    <img class="px" id="wx">
+    <div id="dial"><div class="arc"></div><div class="hand" id="hand"></div></div>
+  </div>
+  <div id="gold" class="wood"><img class="px" id="coin"><span id="g">500</span></div>
+  <div id="plus"></div>
+</div>
+<script src="icons.js"></script>
+<script>
+MEADOW_FIT(1707);
+document.getElementById('coin').src = MEADOW_ICON('coin');
+document.getElementById('bolt').src = MEADOW_ICON('bolt');
+var shownGold = null, goldAnim = null;
+function fmt(min) {
+  var h = Math.floor(min / 60) % 24, m = min % 60, ap = h < 12 ? 'am' : 'pm', hh = h % 12 === 0 ? 12 : h % 12;
+  return hh + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
+}
+function setGold(v) {
+  var el = document.getElementById('g');
+  if (shownGold === null) { shownGold = v; el.textContent = v; return; }
+  if (v === shownGold) return;
+  var from = shownGold, to = v, t0 = performance.now(), dur = Math.min(900, 200 + Math.abs(to - from) * 2);
+  if (to > from) {
+    var p = document.getElementById('plus'); p.textContent = '+' + (to - from) + 'g'; p.className = ''; void p.offsetWidth; p.className = 'show';
+  }
+  var box = document.getElementById('gold'); box.className = 'wood'; void box.offsetWidth; box.className = 'wood bump';
+  cancelAnimationFrame(goldAnim);
+  (function step(t) {
+    var k = Math.min(1, (t - t0) / dur);
+    el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+    if (k < 1) goldAnim = requestAnimationFrame(step);
+  })(t0);
+  shownGold = v;
+}
+function onHud(m) {
+  if (m.t === 'clock') {
+    document.getElementById('date').textContent = 'Day ' + m.day + (m.blessed ? '  ✦' : '');
+    document.getElementById('time').textContent = fmt(m.min);
+    document.getElementById('wx').src = MEADOW_ICON(m.weather === 'rain' ? 'rain' : (m.min >= 19 * 60 || m.min < 6 * 60 ? 'moon' : 'sun'));
+    var k = Math.max(0, Math.min(1, (m.min - 360) / 1200));
+    document.getElementById('hand').style.transform = 'rotate(' + (-90 + 180 * k) + 'deg)';
+  } else if (m.t === 'me') {
+    setGold(m.gold);
+    var e = Math.max(0, m.energy / m.max), f = document.getElementById('efill');
+    f.style.height = Math.round(168 * e) + 'px';
+    f.style.background = e > 0.5 ? 'linear-gradient(#a8e66a,#3fa83a)' : e > 0.2 ? 'linear-gradient(#ffe08a,#e8a83a)' : 'linear-gradient(#ff9a8a,#d04040)';
+    document.getElementById('elabel').textContent = m.energy;
+    if (e <= 0.2) { var en = document.getElementById('energy'); en.className = 'wood'; void en.offsetWidth; en.className = 'wood low'; }
+  }
+}
+
+var list = document.getElementById('list');
+function add(html, cls, ms) {
+  var d = document.createElement('div');
+  d.className = 'toast ' + (cls || '');
+  d.innerHTML = html;
+  list.appendChild(d);
+  while (list.children.length > 5) list.removeChild(list.firstChild);
+  setTimeout(function () { d.classList.add('out'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 520); }, ms || 3200);
+}
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function onFeed(m) {
+  if (m.t === 'gain') add('<img class="px" src="' + MEADOW_ICON(m.id) + '"><span>+' + m.n + ' ' + esc(MEADOW_NAMES[m.id] || m.id) + '</span>', '');
+  else if (m.t === 'note') add('<span>' + esc(m.text) + '</span>', m.cls || '', m.ms);
+  else if (m.t === 'news') add('<span>' + esc(m.text) + '</span>', 'news', 6000);
+}
+
+MEADOW_LISTEN(function (m) { if (m.t === 'clock' || m.t === 'me') onHud(m); else onFeed(m); });
+</script>
+</body>
+</html>

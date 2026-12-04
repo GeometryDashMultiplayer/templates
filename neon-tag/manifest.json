@@ -1,0 +1,16 @@
+{
+  "formatVersion": 2,
+  "id": "tag",
+  "version": 4,
+  "name": "Neon Tag",
+  "description": "Tag in a neon labyrinth. Whoever is IT passes it on by touching someone. Least time as IT wins the round. 2-10 players.",
+  "creator": "gdmp-dev",
+  "runtime": 2,
+  "maxPlayers": 10,
+  "world": "world/main.gdw",
+  "level": "world/main.gdl",
+  "levelMode": "native",
+  "client": { "entry": "scripts/client/main.js" },
+  "server": { "entry": "scripts/server/main.js" },
+  "capabilities": ["players", "nativeUI", "level", "net", "input", "playerControl", "levelControl"]
+}

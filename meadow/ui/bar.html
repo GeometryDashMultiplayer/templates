@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meadow Hotbar</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #prompt { position: absolute; left: 0; right: 0; top: 4px; height: 52px; text-align: center; }
+  #pill { display: inline-block; padding: 8px 22px; border-radius: 26px; background: rgba(40, 24, 12, .82); color: #fff3dc;
+          font-size: 26px; border: 3px solid rgba(255, 220, 160, .5); box-shadow: 0 4px 10px rgba(0,0,0,.35); opacity: 0; transition: opacity .2s; }
+  #pill.on { opacity: 1; animation: rise .2s ease; }
+  #pill b { display: inline-block; min-width: 30px; padding: 0 8px; margin-right: 10px; border-radius: 7px; background: #ffd774; color: #3a2412;
+            box-shadow: 0 3px 0 #8a5630; }
+  #pill.hint { background: rgba(30, 30, 40, .72); color: #e8e0d0; font-size: 22px; }
+  #bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 8px; display: flex; gap: 8px; padding: 10px 12px; }
+  .slot { position: relative; width: 80px; height: 80px; border-radius: 10px; background: #f3d9a2; cursor: pointer;
+          box-shadow: inset 0 0 0 3px #c89558, inset 0 -6px 0 rgba(120, 70, 30, .18); transition: transform .12s ease; }
+  .slot img { position: absolute; left: 8px; top: 8px; width: 64px; height: 64px; }
+  .slot .n { position: absolute; right: 6px; bottom: 2px; font-size: 22px; color: #fff; text-shadow: 0 0 3px #3a2412, 0 2px 0 #3a2412; }
+  .slot .k { position: absolute; left: 6px; top: 2px; font-size: 16px; color: #8a5630; }
+  .slot.sel { transform: translateY(-10px); box-shadow: inset 0 0 0 4px #e8282a, 0 0 0 4px #ffd774, 0 8px 0 #3a2412; background: #fff0c8; }
+  .slot.sel img { animation: bump .3s ease; }
+  .slot.flash { animation: bump .3s ease; }
+  #bagbtn { width: 80px; height: 80px; border-radius: 10px; background: #c8925a; cursor: pointer; position: relative;
+            box-shadow: inset 0 0 0 3px #6a4224; }
+  #bagbtn img { position: absolute; left: 8px; top: 6px; width: 64px; height: 64px; }
+  #bagbtn span { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-size: 15px; color: #fff3dc; text-shadow: 0 2px 0 #3a2412; }
+  #name { position: absolute; left: 50%; transform: translateX(-50%); bottom: 126px; font-size: 22px; color: #fff3dc; text-shadow: 0 2px 0 #3a2412, 0 0 6px #3a2412; white-space: nowrap; }
+</style>
+</head>
+<body data-page="bar">
+<div id="prompt"><span id="pill"></span></div>
+<div id="name"></div>
+<div id="bar" class="wood"></div>
+<script src="icons.js"></script>
+<script>
+MEADOW_FIT(990);
+var bar = document.getElementById('bar'), slots = [], sel = 0, inv = [];
+for (var i = 0; i < 9; i++) {
+  var d = document.createElement('div');
+  d.className = 'slot';
+  d.innerHTML = '<span class="k">' + (i + 1) + '</span><img class="px"><span class="n"></span>';
+  (function (k) { d.onclick = function () { MEADOW_SEND({ t: 'select', slot: k }); }; })(i);
+  bar.appendChild(d);
+  slots.push(d);
+}
+var bag = document.createElement('div');
+bag.id = 'bagbtn';
+bag.innerHTML = '<img class="px"><span>BAG</span>';
+bag.querySelector('img').src = MEADOW_ICON('bag');
+bag.onclick = function () { MEADOW_SEND({ t: 'bag' }); };
+bar.appendChild(bag);
+function draw() {
+  for (var i = 0; i < 9; i++) {
+    var s = inv[i], d = slots[i], img = d.querySelector('img'), n = d.querySelector('.n');
+    if (s) { img.src = MEADOW_ICON(s.id); img.style.visibility = 'visible'; n.textContent = s.n > 1 ? s.n : ''; }
+    else { img.style.visibility = 'hidden'; n.textContent = ''; }
+    d.className = 'slot' + (i === sel ? ' sel' : '');
+  }
+  var cur = inv[sel];
+  document.getElementById('name').textContent = cur ? MEADOW_NAMES[cur.id] || cur.id : '';
+}
+var lastPrompt = '';
+MEADOW_LISTEN(function (m) {
+  if (m.t === 'inv') { var old = inv; inv = m.inv || []; draw();
+    for (var i = 0; i < 9; i++) { var a = old[i], b = inv[i]; if (b && (!a || a.id !== b.id || a.n < b.n)) { var d = slots[i]; d.classList.remove('flash'); void d.offsetWidth; d.classList.add('flash'); } } }
+  else if (m.t === 'sel') { sel = m.slot; draw(); }
+  else if (m.t === 'prompt') {
+    var key = (m.key || '') + '|' + (m.text || '') + '|' + (m.hint ? 1 : 0);
+    if (key === lastPrompt) return;
+    lastPrompt = key;
+    var p = document.getElementById('pill');
+    document.getElementById('name').style.opacity = m.text ? 0 : 1;
+    if (!m.text) { p.className = ''; return; }
+    p.innerHTML = (m.key ? '<b>' + m.key + '</b>' : '') + m.text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    p.className = 'on' + (m.hint ? ' hint' : '');
+  }
+});
+draw();
+</script>
+</body>
+</html>

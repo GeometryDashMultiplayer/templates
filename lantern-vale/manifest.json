@@ -1,0 +1,26 @@
+{
+  "formatVersion": 2,
+  "id": "lantern-vale",
+  "version": 1,
+  "name": "Lantern Vale",
+  "description": "Ride an island kingdom coin by coin: recruit, build walls, cottages and towers, arm knights, survive the Murk each night and repair the boat to sail on through four islands. A/D ride (hold to gallop), S drops a coin.",
+  "creator": "gdmp-dev",
+  "runtime": 2,
+  "maxPlayers": 1,
+  "world": "world/main.gdw",
+  "level": "world/main.gdl",
+  "levelMode": "native",
+  "client": {
+    "entry": "scripts/client/main.js"
+  },
+  "server": {
+    "entry": "scripts/server/main.js"
+  },
+  "capabilities": [
+    "players",
+    "nativeUI",
+    "input",
+    "playerControl",
+    "net"
+  ]
+}

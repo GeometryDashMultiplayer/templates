@@ -1,0 +1,796 @@
+{
+ "ruler": {
+  "file": "art/ruler.png",
+  "frameWidth": 48,
+  "frameHeight": 40,
+  "frames": 20,
+  "anims": {
+   "idle": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "walk": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "gallop": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "ruler_body": {
+  "file": "art/ruler_body.png",
+  "frameWidth": 48,
+  "frameHeight": 40,
+  "frames": 24,
+  "anims": {
+   "idle": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "walk": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "gallop": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "graze": [
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "crown": {
+  "file": "art/crown.png",
+  "frameWidth": 12,
+  "frameHeight": 7,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "wanderer": {
+  "file": "art/wanderer.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 8,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "peasant": {
+  "file": "art/peasant.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 8,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "builder": {
+  "file": "art/builder.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 12,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "work": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "archer": {
+  "file": "art/archer.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 12,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "shoot": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "farmer": {
+  "file": "art/farmer.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 8,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "murk": {
+  "file": "art/murk.png",
+  "frameWidth": 20,
+  "frameHeight": 20,
+  "frames": 6,
+  "anims": {
+   "walk": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "grab": [
+    4,
+    5
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "murk_big": {
+  "file": "art/murk_big.png",
+  "frameWidth": 32,
+  "frameHeight": 32,
+  "frames": 4,
+  "anims": {
+   "walk": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "coin": {
+  "file": "art/coin.png",
+  "frameWidth": 8,
+  "frameHeight": 8,
+  "frames": 6,
+  "anims": {
+   "spin": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "arrow": {
+  "file": "art/arrow.png",
+  "frameWidth": 12,
+  "frameHeight": 3,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "rabbit": {
+  "file": "art/rabbit.png",
+  "frameWidth": 14,
+  "frameHeight": 10,
+  "frames": 4,
+  "anims": {
+   "run": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "deer": {
+  "file": "art/deer.png",
+  "frameWidth": 32,
+  "frameHeight": 26,
+  "frames": 4,
+  "anims": {
+   "walk": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "hearth": {
+  "file": "art/hearth.png",
+  "frameWidth": 64,
+  "frameHeight": 48,
+  "frames": 24,
+  "anims": {
+   "l0": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "l1": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "l2": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "l3": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "house": {
+  "file": "art/house.png",
+  "frameWidth": 44,
+  "frameHeight": 40,
+  "frames": 2,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "knight": {
+  "file": "art/knight.png",
+  "frameWidth": 18,
+  "frameHeight": 26,
+  "frames": 12,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "attack": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "merchant": {
+  "file": "art/merchant.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 8,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "hermit": {
+  "file": "art/hermit.png",
+  "frameWidth": 16,
+  "frameHeight": 24,
+  "frames": 8,
+  "anims": {
+   "idle": [
+    0,
+    1
+   ],
+   "walk": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "things": {
+  "file": "art/things.png",
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 10,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "snow": {
+  "file": "art/snow.png",
+  "frameWidth": 3,
+  "frameHeight": 3,
+  "frames": 2,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "snowcap": {
+  "file": "art/snowcap.png",
+  "frameWidth": 128,
+  "frameHeight": 6,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "glow": {
+  "file": "art/glow.png",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "smooth": true
+ },
+ "walls": {
+  "file": "art/walls.png",
+  "frameWidth": 24,
+  "frameHeight": 48,
+  "frames": 5,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "tower": {
+  "file": "art/tower.png",
+  "frameWidth": 32,
+  "frameHeight": 72,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "racks": {
+  "file": "art/racks.png",
+  "frameWidth": 24,
+  "frameHeight": 28,
+  "frames": 3,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "camp": {
+  "file": "art/camp.png",
+  "frameWidth": 48,
+  "frameHeight": 32,
+  "frames": 4,
+  "anims": {
+   "burn": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "boat": {
+  "file": "art/boat.png",
+  "frameWidth": 112,
+  "frameHeight": 64,
+  "frames": 2,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "rift": {
+  "file": "art/rift.png",
+  "frameWidth": 40,
+  "frameHeight": 64,
+  "frames": 6,
+  "anims": {
+   "swirl": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "lantern": {
+  "file": "art/lantern.png",
+  "frameWidth": 10,
+  "frameHeight": 36,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "farm": {
+  "file": "art/farm.png",
+  "frameWidth": 48,
+  "frameHeight": 12,
+  "frames": 3,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "pines": {
+  "file": "art/pines.png",
+  "frameWidth": 48,
+  "frameHeight": 96,
+  "frames": 4,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "oaks": {
+  "file": "art/oaks.png",
+  "frameWidth": 64,
+  "frameHeight": 80,
+  "frames": 3,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "bushes": {
+  "file": "art/bushes.png",
+  "frameWidth": 32,
+  "frameHeight": 16,
+  "frames": 4,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "tufts": {
+  "file": "art/tufts.png",
+  "frameWidth": 12,
+  "frameHeight": 8,
+  "frames": 4,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "rocks": {
+  "file": "art/rocks.png",
+  "frameWidth": 24,
+  "frameHeight": 14,
+  "frames": 3,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.0
+  ]
+ },
+ "far_mountains": {
+  "file": "art/far_mountains.png",
+  "frameWidth": 256,
+  "frameHeight": 80,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "mid_hills": {
+  "file": "art/mid_hills.png",
+  "frameWidth": 256,
+  "frameHeight": 64,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "far_forest": {
+  "file": "art/far_forest.png",
+  "frameWidth": 256,
+  "frameHeight": 64,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "near_forest": {
+  "file": "art/near_forest.png",
+  "frameWidth": 256,
+  "frameHeight": 72,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "ground": {
+  "file": "art/ground.png",
+  "frameWidth": 128,
+  "frameHeight": 20,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   1
+  ]
+ },
+ "water": {
+  "file": "art/water.png",
+  "frameWidth": 128,
+  "frameHeight": 32,
+  "frames": 4,
+  "anims": {
+   "ripple": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0,
+   1
+  ]
+ },
+ "sky": {
+  "file": "art/sky.png",
+  "frameWidth": 16,
+  "frameHeight": 64,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.5
+  ],
+  "smooth": true
+ },
+ "stars": {
+  "file": "art/stars.png",
+  "frameWidth": 128,
+  "frameHeight": 64,
+  "frames": 1,
+  "anims": {},
+  "anchor": [
+   0,
+   0
+  ]
+ },
+ "celestial": {
+  "file": "art/celestial.png",
+  "frameWidth": 16,
+  "frameHeight": 16,
+  "frames": 3,
+  "anims": {},
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ },
+ "firefly": {
+  "file": "art/firefly.png",
+  "frameWidth": 4,
+  "frameHeight": 4,
+  "frames": 4,
+  "anims": {
+   "blink": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "anchor": [
+   0.5,
+   0.5
+  ]
+ }
+}

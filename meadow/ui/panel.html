@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meadow Panel</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #box { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 20px; padding: 0; display: none; }
+  #box.on { display: block; animation: pop .22s ease; }
+  #title { position: absolute; left: 0; right: 0; top: -4px; height: 62px; line-height: 62px; text-align: center; font-size: 34px; }
+  #title .tag { display: inline-block; padding: 0 30px; border-radius: 0 0 14px 14px; }
+  #x { position: absolute; right: 14px; top: 12px; width: 44px; height: 44px; line-height: 38px; text-align: center; font-size: 30px; padding: 0; }
+  #gold { position: absolute; left: 20px; top: 16px; font-size: 26px; display: flex; align-items: center; gap: 8px; }
+  #gold img { width: 34px; height: 34px; }
+  #body { position: absolute; left: 22px; right: 22px; top: 76px; bottom: 18px; overflow: hidden; font-size: 24px; }
+  .row { display: flex; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, .35); margin-bottom: 8px;
+         animation: rise .25s ease both; }
+  .row img { width: 56px; height: 56px; }
+  .row .nm { flex: 1; }
+  .row .nm small { display: block; font-size: 17px; color: #7a5a3a; font-weight: 700; }
+  .row .pr { min-width: 90px; text-align: right; color: #8a4a10; }
+  .btns { display: flex; gap: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .cell { position: relative; height: 96px; border-radius: 10px; background: #fff0c8; box-shadow: inset 0 0 0 3px #c89558; cursor: pointer; }
+  .cell img { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; transform: translate(-50%, -50%); }
+  .cell .n { position: absolute; right: 8px; bottom: 4px; font-size: 22px; color: #fff; text-shadow: 0 0 3px #3a2412, 0 2px 0 #3a2412; }
+  .cell.hot { background: #ffe39a; }
+  .cell.pick { box-shadow: inset 0 0 0 5px #e8282a; animation: bump .25s ease; }
+  .center { text-align: center; }
+  .big { font-size: 34px; margin: 18px 0 10px; }
+  .sub { font-size: 22px; color: #7a5a3a; margin-bottom: 26px; }
+  .bar { height: 30px; border-radius: 15px; background: rgba(90, 54, 28, .25); overflow: hidden; margin: 6px 0 4px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(#a8e66a, #3fa83a); transition: width .5s ease; }
+  .hint { font-size: 18px; color: #7a5a3a; margin-top: 8px; }
+</style>
+</head>
+<body data-page="panel">
+<div id="box" class="frame">
+  <div id="title"><span class="tag wood" id="ttl"></span></div>
+  <div id="gold"><img class="px" id="coin"><span id="g">0</span></div>
+  <div id="x" class="btn red" onclick="close_()">&times;</div>
+  <div id="body"></div>
+</div>
+<script src="icons.js"></script>
+<script>
+MEADOW_FIT(1080);
+document.getElementById('coin').src = MEADOW_ICON('coin');
+var S = { mode: null, me: null, data: null, pick: -1 };
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function close_() { MEADOW_SEND({ t: 'close' }); }
+function btn(label, cls, act) { return '<span class="btn ' + (cls || '') + '" data-act=\'' + JSON.stringify(act) + '\'>' + label + '</span>'; }
+document.getElementById('body').addEventListener('click', function (e) {
+  var t = e.target.closest('[data-act]');
+  if (!t || t.classList.contains('off')) return;
+  var a = JSON.parse(t.getAttribute('data-act'));
+  if (a.t === 'cell') {
+    if (S.pick < 0) { S.pick = a.i; render(); return; }
+    if (S.pick !== a.i) MEADOW_SEND({ t: 'swap', a: S.pick, b: a.i });
+    S.pick = -1; render(); return;
+  }
+  MEADOW_SEND(a);
+});
+var ITEM = {
+  seed_parsnip: { crop: 'parsnip', days: 2, price: 20 }, seed_potato: { crop: 'potato', days: 3, price: 50 },
+  seed_cauliflower: { crop: 'cauliflower', days: 4, price: 80 }, seed_strawberry: { crop: 'strawberry', days: 3, price: 100, regrow: 2 },
+  seed_pumpkin: { crop: 'pumpkin', days: 5, price: 100 }
+};
+function count(id) { var n = 0; (S.me ? S.me.inv : []).forEach(function (s) { if (s && s.id === id) n += s.n; }); return n; }
+function render() {
+  var me = S.me || { inv: [], gold: 0 }, b = document.getElementById('body'), h = '';
+  document.getElementById('g').textContent = me.gold;
+  var titles = { shop: "Pip's Seeds", ship: 'Shipping Bin', bag: 'Backpack', sleep: 'Farmhouse', bridge: 'The Old Bridge', shrine: 'The Shrine' };
+  document.getElementById('ttl').textContent = titles[S.mode] || '';
+  if (S.mode === 'shop') {
+    (S.data.stock || []).forEach(function (o, i) {
+      var it = ITEM[o.id] || {}, can1 = me.gold >= o.price, can5 = me.gold >= o.price * 5;
+      h += '<div class="row" style="animation-delay:' + (i * 40) + 'ms"><img class="px" src="' + MEADOW_ICON(o.id) + '"><div class="nm">' + esc(MEADOW_NAMES[o.id]) +
+           '<small>grows in ' + it.days + ' days' + (it.regrow ? ', then every ' + it.regrow : '') + ' -- sells for ' + o.sell + 'g</small></div>' +
+           '<div class="pr">' + o.price + 'g</div><div class="btns">' + btn('Buy 1', can1 ? '' : 'off', { t: 'buy', id: o.id, n: 1 }) +
+           btn('Buy 5', can5 ? '' : 'off', { t: 'buy', id: o.id, n: 5 }) + '</div></div>';
+    });
+  } else if (S.mode === 'ship') {
+    var any = false;
+    me.inv.forEach(function (s, i) {
+      if (!s || !S.data.prices[s.id]) return;
+      any = true;
+      h += '<div class="row"><img class="px" src="' + MEADOW_ICON(s.id) + '"><div class="nm">' + esc(MEADOW_NAMES[s.id]) + ' x' + s.n +
+           '<small>' + S.data.prices[s.id] + 'g each</small></div><div class="btns">' + btn('Ship 1', '', { t: 'ship', slot: i, n: 1 }) +
+           btn('Ship all', 'green', { t: 'ship', slot: i, n: 'all' }) + '</div></div>';
+    });
+    if (!any) h += '<div class="center sub" style="margin-top:40px">Nothing to ship yet. Grow crops, fish, forage or mine -- then sell them here.</div>';
+    h += '<div class="center" style="margin-top:12px">' + btn('Ship all produce', 'green', { t: 'ship', all: true }) +
+         '<div class="hint">In the bin: ' + (me.bin || 0) + ' item(s) -- paid tonight while you sleep.</div></div>';
+  } else if (S.mode === 'bag') {
+    h += '<div class="grid">';
+    for (var i = 0; i < 18; i++) {
+      var s = me.inv[i];
+      h += '<div class="cell' + (i < 9 ? ' hot' : '') + (S.pick === i ? ' pick' : '') + '" data-act=\'{"t":"cell","i":' + i + '}\'>' +
+           (s ? '<img class="px" src="' + MEADOW_ICON(s.id) + '"><span class="n">' + (s.n > 1 ? s.n : '') + '</span>' : '') + '</div>';
+    }
+    h += '</div><div class="hint center">The top row is your hotbar (keys 1-9). Click two slots to swap them.</div>';
+  } else if (S.mode === 'sleep') {
+    var sl = S.data.sleep || { sleeping: 0, total: 1 };
+    if (!S.data.inBed) h += '<div class="center"><div class="big">Go to bed?</div><div class="sub">The day ends when every farmer is in bed.<br>Crops you watered grow overnight; the bin is paid.</div>' +
+         btn('Sleep', 'green', { t: 'sleep', on: true }) + ' &nbsp; ' + btn('Not yet', '', { t: 'close' }) + '</div>';
+    else h += '<div class="center"><div class="big">Zzz...</div><div class="sub">' + sl.sleeping + ' of ' + sl.total + ' farmers in bed. Waiting for the others...</div>' +
+         btn('Get up', '', { t: 'sleep', on: false }) + '</div>';
+  } else if (S.mode === 'bridge') {
+    var br = S.data.bridge || { wood: 0, stone: 0 }, need = S.data.need;
+    h += '<div class="sub center">The old bridge to the MINE is broken. Bring wood and stone -- everyone can help!</div>';
+    ['wood', 'stone'].forEach(function (r) {
+      var have = count(r);
+      h += '<div class="row"><img class="px" src="' + MEADOW_ICON(r) + '"><div class="nm">' + (r === 'wood' ? 'Wood' : 'Stone') + ' ' + br[r] + ' / ' + need[r] +
+           '<div class="bar"><i style="width:' + Math.min(100, br[r] * 100 / need[r]) + '%"></i></div></div>' +
+           btn('Give ' + Math.min(have, Math.max(0, need[r] - br[r])), have && br[r] < need[r] ? 'green' : 'off', { t: 'bridge', res: r }) + '</div>';
+    });
+  } else if (S.mode === 'shrine') {
+    var sh = S.data.shrine || { have: {} };
+    h += '<div class="sub center">An old shrine, humming softly. Offer it one of each -- the Hollow will bless the farm.</div>';
+    Object.keys(S.data.wants).forEach(function (id) {
+      var got = (sh.have[id] || 0) >= S.data.wants[id], have = count(id);
+      h += '<div class="row"><img class="px" src="' + MEADOW_ICON(id) + '" style="' + (got ? '' : 'opacity:.55') + '"><div class="nm">' + esc(MEADOW_NAMES[id]) +
+           '<small>' + (got ? 'offered' : 'you have ' + have) + '</small></div>' + btn(got ? 'Done' : 'Offer', got || !have ? 'off' : 'green', { t: 'offer', id: id }) + '</div>';
+    });
+  }
+  b.innerHTML = h;
+}
+MEADOW_LISTEN(function (m) {
+  if (m.t === 'open') { S.mode = m.mode; S.data = m.data || {}; S.pick = -1; var bx = document.getElementById('box'); bx.className = 'frame'; void bx.offsetWidth; bx.className = 'frame on'; render(); }
+  else if (m.t === 'data') { S.data = Object.assign(S.data || {}, m.data || {}); render(); }
+  else if (m.t === 'me') { S.me = m.me; if (S.mode) render(); }
+  else if (m.t === 'hide') { S.mode = null; document.getElementById('box').className = 'frame'; }
+});
+</script>
+</body>
+</html>

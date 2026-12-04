@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Meadow Fishing</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  #rod { position: absolute; left: 10px; top: 10px; width: 220px; height: 600px; padding: 0; display: none; }
+  #rod.on { display: block; animation: pop .2s ease; }
+  #track { position: absolute; left: 22px; top: 22px; width: 96px; bottom: 22px; border-radius: 8px; overflow: hidden;
+           background: linear-gradient(#7ec4f0, #2a6aa8 70%, #1a4a80); box-shadow: inset 0 0 0 4px #3a2412; }
+  #zone { position: absolute; left: 6px; right: 6px; border-radius: 6px; background: rgba(120, 230, 90, .78); box-shadow: inset 0 0 0 3px #2f8a2a; }
+  #fish { position: absolute; left: 16px; width: 64px; height: 64px; margin-top: -32px; transition: none; }
+  #meter { position: absolute; right: 26px; top: 22px; width: 40px; bottom: 22px; border-radius: 8px; background: rgba(60, 36, 18, .35);
+           box-shadow: inset 0 0 0 4px #3a2412; overflow: hidden; }
+  #fill { position: absolute; left: 4px; right: 4px; bottom: 4px; border-radius: 4px; background: linear-gradient(#ffe08a, #f0a83c); }
+  #wait { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-size: 60px; color: #fff3dc; text-shadow: 0 4px 0 #3a2412; display: none; }
+  #wait.bite { color: #ffd75e; animation: bump .3s ease infinite; }
+  #tip { position: absolute; left: 0; right: 0; bottom: -2px; text-align: center; font-size: 18px; color: #fff3dc; text-shadow: 0 2px 0 #3a2412; }
+</style>
+</head>
+<body data-page="fish">
+<div id="rod" class="wood">
+  <div id="track"><div id="zone"></div><img class="px" id="fish"></div>
+  <div id="meter"><div id="fill"></div></div>
+</div>
+<div id="wait"></div>
+<script src="icons.js"></script>
+<script>
+MEADOW_FIT(240);
+var TRACK = 556 - 0;   // track height in design px (600 - 2 * 22)
+MEADOW_LISTEN(function (m) {
+  var rod = document.getElementById('rod'), w = document.getElementById('wait');
+  if (m.t === 'wait') { rod.className = 'wood'; w.style.display = 'block'; w.className = ''; w.textContent = '...'; }
+  else if (m.t === 'bite') { w.style.display = 'block'; w.className = 'bite'; w.textContent = '!'; }
+  else if (m.t === 'start') { w.style.display = 'none'; rod.className = 'wood on'; document.getElementById('fish').src = MEADOW_ICON(m.fish); }
+  else if (m.t === 'frame') {
+    var z = document.getElementById('zone');
+    z.style.height = (m.h * TRACK) + 'px';
+    z.style.top = ((1 - m.bar - m.h) * TRACK) + 'px';
+    document.getElementById('fish').style.top = ((1 - m.fish) * TRACK) + 'px';
+    document.getElementById('fill').style.height = Math.max(0, Math.min(100, m.p * 100)) + '%';
+    z.style.background = m.in ? 'rgba(120,230,90,.85)' : 'rgba(200,230,150,.55)';
+  }
+  else if (m.t === 'end') { rod.className = 'wood'; w.style.display = 'none'; }
+});
+</script>
+</body>
+</html>

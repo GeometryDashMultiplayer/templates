@@ -1,0 +1,33 @@
+{
+  "formatVersion": 2,
+  "id": "meadow",
+  "version": 3,
+  "name": "Meadow",
+  "description": "A co-op pixel farm in the sky: till, plant, water and harvest, fish, chop, mine and forage, sell and buy seeds. Repair the old bridge together and bless the Hollow's shrine. WASD walk, 1-9 tools, E use, F eat.",
+  "creator": "gdmp-dev",
+  "runtime": 2,
+  "maxPlayers": 16,
+  "world": "world/main.gdw",
+  "level": "world/main.gdl",
+  "levelMode": "native",
+  "client": {
+    "entry": "scripts/client/main.js"
+  },
+  "server": {
+    "entry": "scripts/server/main.js"
+  },
+  "web": {
+    "entry": "ui/top.html"
+  },
+  "capabilities": [
+    "players",
+    "nativeUI",
+    "webUI",
+    "level",
+    "net",
+    "input",
+    "playerControl",
+    "levelControl",
+    "data"
+  ]
+}

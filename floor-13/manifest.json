@@ -1,0 +1,16 @@
+{
+  "formatVersion": 2,
+  "id": "elevator",
+  "version": 4,
+  "name": "Floor 13",
+  "description": "A creepy co-op escape for two. Ride the old lift up; on every floor each of you takes one side and solves your half with the other's help. Floor 13 is the last one.",
+  "creator": "gdmp-dev",
+  "runtime": 2,
+  "maxPlayers": 2,
+  "world": "world/main.gdw",
+  "level": "world/main.gdl",
+  "levelMode": "native",
+  "client": { "entry": "scripts/client/main.js" },
+  "server": { "entry": "scripts/server/main.js" },
+  "capabilities": ["players", "nativeUI", "level", "net", "input", "playerControl", "levelControl"]
+}

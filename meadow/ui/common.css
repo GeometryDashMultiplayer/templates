@@ -1,0 +1,35 @@
+/* MEADOW's look: wood frames + parchment, chunky pixel icons, soft drop shadows, small springy animations. */
+html, body { margin: 0; padding: 0; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; }
+body { font-family: "Segoe UI Black", "Segoe UI", Arial, sans-serif; font-weight: 900; color: #3a2412; }
+img.px { image-rendering: pixelated; }
+.frame {
+  background: #f3d9a2;
+  border: 6px solid #6a4224;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 3px #c89558, inset 0 0 0 6px #f8e7bf, 0 6px 0 #3a2412, 0 10px 18px rgba(0, 0, 0, .35);
+}
+.wood {
+  background: linear-gradient(#a86e3c, #8a5630);
+  border: 5px solid #5a361c;
+  border-radius: 10px;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .18), inset 0 -4px 0 rgba(0, 0, 0, .18), 0 5px 0 #3a2412, 0 8px 14px rgba(0, 0, 0, .3);
+  color: #fff3dc;
+  text-shadow: 0 2px 0 #3a2412;
+}
+.btn {
+  display: inline-block; cursor: pointer; padding: 6px 14px; border-radius: 8px;
+  background: linear-gradient(#ffd774, #f0a83c); border: 4px solid #6a4224; color: #3a2412;
+  box-shadow: 0 4px 0 #3a2412; transition: transform .08s ease, box-shadow .08s ease, filter .12s;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #3a2412; }
+.btn.off { filter: grayscale(.8) brightness(.85); cursor: default; }
+.btn.green { background: linear-gradient(#a8e66a, #5fbf4a); }
+.btn.red { background: linear-gradient(#ff9a8a, #e05848); }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes slideIn { from { transform: translateX(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes fadeOut { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
